@@ -1,22 +1,11 @@
-from enum import Enum
-from typing import Optional, Dict
-from datetime import datetime
-from pydantic import BaseModel
+from fastapi import FastAPI
+from routes.health import router as health_router
 
+app = FastAPI(title="Simple Health Check Service")
 
-class ServiceStatus(str, Enum):
-    UP = "up"
-    DOWN = "down"
+# This is where I include the health check router
+app.include_router(health_router)
 
-
-class ServiceHealth(BaseModel):
-    name: str
-    url: str
-    status: ServiceStatus
-    last_checked: datetime
-    error: Optional[str] = None
-
-
-class HealthResponse(BaseModel):
-    status: str
-    services: Dict[str, ServiceHealth]
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)
