@@ -29,6 +29,7 @@ Limitations of this approach:
 
 - Maching Alerting is not implemented yet
 
+
 **How you'd detect and alert in production **
 - I will move checks and run periodic probes like every 15–30s in a background worker and cache the latest results.
 - Expose metrics in Prometheus format
