@@ -26,11 +26,10 @@ Open http://127.0.0.1:8000/health in a browser to view the dashboard.
 
 Limitations of this approach:
 - Checks run on every incoming request, so a single slow/failed endpoint increases latency for users of `/health` and can add load to the external services.
-
 - Maching Alerting is not implemented yet
 
 
-**How you'd detect and alert in production **
+**How you'd detect and alert in production**
 - I will move checks and run periodic probes like every 15–30s in a background worker and cache the latest results.
 - Expose metrics in Prometheus format
 - Send alerts to an on-call channel like Slack with  details 
